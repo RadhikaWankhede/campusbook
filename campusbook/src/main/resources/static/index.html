@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusBook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- ============================ SIGN IN ============================== -->
+<section id="gate" class="gate">
+  <div class="gate-card">
+    <div class="wordmark">Campus<span>Book</span></div>
+    <p class="gate-tagline">Book a room. Your mentor reviews it, an admin confirms it.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-login" aria-selected="true">Sign in</button>
+      <button role="tab" id="tab-register" aria-selected="false">Create account</button>
+    </div>
+
+    <div id="gate-note"></div>
+
+    <!-- Sign in -->
+    <form id="form-login">
+      <div class="field">
+        <label for="li-username">Username</label>
+        <input id="li-username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="li-password">Password</label>
+        <input id="li-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn wide" type="submit">Sign in</button>
+    </form>
+
+    <!-- Register -->
+    <form id="form-register" class="hidden">
+      <div class="field">
+        <label for="rg-fullname">Full name</label>
+        <input id="rg-fullname" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="rg-username">Username</label>
+          <input id="rg-username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="rg-password">Password</label>
+          <input id="rg-password" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rg-email">Email</label>
+        <input id="rg-email" type="email" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="rg-role">Role</label>
+          <select id="rg-role">
+            <option value="STUDENT">Student</option>
+            <option value="MENTOR">Mentor</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rg-department">Department</label>
+          <input id="rg-department" placeholder="CSE (AI & DS)">
+        </div>
+      </div>
+      <div class="field" id="rg-mentor-field">
+        <label for="rg-mentor">Your mentor</label>
+        <select id="rg-mentor"></select>
+      </div>
+      <button class="btn wide" type="submit">Create account</button>
+    </form>
+
+    <div class="demo-keys">
+      Seeded accounts —
+      <button data-fill="admin|admin123">admin</button> ·
+      <button data-fill="mentor|mentor123">mentor</button> ·
+      <button data-fill="radhika|student123">radhika</button> ·
+      <button data-fill="arjun|student123">arjun</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== APP ================================ -->
+<div id="app" class="shell hidden">
+  <aside class="rail">
+    <div class="wordmark">Campus<span>Book</span></div>
+    <nav id="nav"></nav>
+    <div class="rail-foot">
+      <div class="whoami">
+        <strong id="me-name">—</strong>
+        <span id="me-dept"></span>
+      </div>
+      <div class="role-chip" id="me-role">—</div>
+      <button class="btn ghost small" id="btn-logout">Sign out</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <h1 id="page-title">—</h1>
+      <div id="page-action"></div>
+    </div>
+    <p class="page-sub" id="page-sub"></p>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
